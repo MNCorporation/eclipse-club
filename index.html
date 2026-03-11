@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinematic Nightclub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Persistent Navbar -->
+    <nav class="global-nav">
+        <div class="nav-logo">eclipse.</div>
+        <div class="nav-links">
+            <a href="#about">ABOUT</a>
+            <a href="#menu">MENU</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
+    
+    <!-- Floating Glowing Particles for the entire site background -->
+    <div class="particles-container" style="position: fixed;">
+        <div class="particle" style="width: 8px; height: 8px; left: 10%; bottom: -10px; animation-duration: 15s; animation-delay: 0s;"></div>
+        <div class="particle" style="width: 12px; height: 12px; left: 30%; bottom: -10px; animation-duration: 25s; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; left: 50%; bottom: -10px; animation-duration: 20s; animation-delay: 5s;"></div>
+        <div class="particle" style="width: 10px; height: 10px; left: 70%; bottom: -10px; animation-duration: 18s; animation-delay: 1s;"></div>
+        <div class="particle" style="width: 14px; height: 14px; left: 85%; bottom: -10px; animation-duration: 22s; animation-delay: 4s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; left: 20%; bottom: -10px; animation-duration: 19s; animation-delay: 3s;"></div>
+        <div class="particle" style="width: 10px; height: 10px; left: 60%; bottom: -10px; animation-duration: 24s; animation-delay: 6s;"></div>
+    </div>
+
+    <!-- Persistent Looping Background Video -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline preload="metadata">
+            <source src="assets/videos/venue.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- 1. HERO / HOME -->
+    <section id="hero" class="hero-section">
+        <div class="hero-sticky">
+            <div class="hero-content">
+                <h1 class="club-name">ECLIPSE</h1>
+                <p class="tagline">Where the night comes alive.</p>
+                <a href="#about" class="cta-button">Enter the Club</a>
+            </div>
+            
+            <!-- Animated beer glass locked to the bottom -->
+            <div class="glass-container">
+                <!-- Using a canvas for smooth high-performance image sequence playback -->
+                <canvas id="explosion-canvas"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="content-section about-section section-overlay">
+        <!-- Ambient Radial Glow Background -->
+        <div class="about-ambient-glow"></div>
+        
+        <!-- Slow Floating Particles -->
+        <div class="about-particles">
+            <div class="about-particle" style="width: 5px; height: 5px; top: 10%; left: 15%; animation-duration: 20s;"></div>
+            <div class="about-particle" style="width: 8px; height: 8px; top: 70%; left: 80%; animation-duration: 25s; animation-delay: 2s;"></div>
+            <div class="about-particle" style="width: 4px; height: 4px; top: 80%; left: 20%; animation-duration: 18s; animation-delay: 4s;"></div>
+            <div class="about-particle" style="width: 6px; height: 6px; top: 30%; left: 85%; animation-duration: 22s; animation-delay: 1s;"></div>
+            <div class="about-particle" style="width: 3px; height: 3px; top: 40%; left: 5%; animation-duration: 30s; animation-delay: 5s;"></div>
+            <div class="about-particle" style="width: 7px; height: 7px; top: 15%; left: 60%; animation-duration: 28s; animation-delay: 3s;"></div>
+            <div class="about-particle" style="width: 5px; height: 5px; top: 85%; left: 50%; animation-duration: 24s; animation-delay: 6s;"></div>
+            <div class="about-particle" style="width: 9px; height: 9px; top: 50%; left: 30%; animation-duration: 26s; animation-delay: 7s;"></div>
+        </div>
+
+        <div class="container relative-container">
+            <h2 class="section-title about-glowing-title scroll-reveal">ABOUT US</h2>
+            <div class="about-divider scroll-reveal"></div>
+            
+            <div class="glass-card about-glass scroll-reveal">
+                <p class="about-text">
+                    Welcome to Eclipse, the city's premier nightlife destination. 
+                    Immerse yourself in a world of dark elegance, premium sound, and unforgettable experiences.
+                    Our meticulously crafted atmosphere is designed for those who seek the extraordinary.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2.5 Signature Sips -->
+    <section id="signature-sips" class="signature-sips-section section-overlay">
+        <div class="container sips-container">
+            <!-- Left Side Active Drink Info -->
+            <div id="sips-info-area" class="sips-info-area">
+                <h3 class="sips-section-heading">SIGNATURE COLLECTION</h3>
+                <h2 id="sip-title" class="sip-title">Midnight<br>Eclipse</h2>
+                <p id="sip-desc" class="sip-subheading">A bold fusion of dark rum, citrus sparks, and midnight spice.</p>
+                
+                <div class="sips-action-row">
+                    <a href="#menu" class="btn-premium sip-btn">View Menu</a>
+                    <div class="sips-controls">
+                        <div class="sip-nav-btns">
+                            <button id="sip-prev" class="sip-nav-btn">&#10094;</button>
+                            <button id="sip-next" class="sip-nav-btn">&#10095;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Card Slider -->
+            <div class="sips-slider-area">
+                <div id="sips-card-slider" class="sips-card-slider">
+                    <!-- Cards injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MENU -->
+    <section id="menu" class="content-section menu-section section-overlay">
+        <div class="container">
+            <h2 class="section-title menu-glowing-title scroll-reveal">THE MENU</h2>
+            
+            <!-- Category Tabs -->
+            <div class="menu-tabs scroll-reveal">
+                <button class="menu-tab active" data-category="mocktails">Mocktails</button>
+                <button class="menu-tab" data-category="cocktails">Cocktails</button>
+                <button class="menu-tab" data-category="food">Food</button>
+            </div>
+
+            <!-- Menu Cards Grid -->
+            <div class="menu-cards-grid scroll-reveal">
+                
+                <!-- Mocktails -->
+                <div class="menu-item-card" data-category="mocktails">
+                    <div class="menu-item-image">
+                        <img src="M1.png" alt="Electric Sunset">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Electric Sunset</h3>
+                        <p class="menu-item-desc">Vibrant citrus burst elevated by fiery ginger and neon glowing zest.</p>
+                        <span class="menu-item-price">₹1200</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="mocktails">
+                    <div class="menu-item-image">
+                        <img src="M2.png" alt="Golden Pulse">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Golden Pulse</h3>
+                        <p class="menu-item-desc">A sparkling surge of golden honey, crisp mint, and electric lime.</p>
+                        <span class="menu-item-price">₹1400</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="mocktails">
+                    <div class="menu-item-image">
+                        <img src="M3.png" alt="Midnight Oasis">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Midnight Oasis</h3>
+                        <p class="menu-item-desc">Cool cucumber and elderflower shrouded in a mist of dark berry essence.</p>
+                        <span class="menu-item-price">₹1500</span>
+                    </div>
+                </div>
+
+                <!-- Cocktails -->
+                <div class="menu-item-card" data-category="cocktails" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="C1.png" alt="Midnight Eclipse">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Midnight Eclipse</h3>
+                        <p class="menu-item-desc">A bold fusion of dark rum, citrus sparks, and midnight spice.</p>
+                        <span class="menu-item-price">₹1800</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="cocktails" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="C2.png" alt="Crimson Velvet">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Crimson Velvet</h3>
+                        <p class="menu-item-desc">Deep red velvet textures mixed with wild berries and a premium vodka bite.</p>
+                        <span class="menu-item-price">₹2000</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="cocktails" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="C3.png" alt="Neon Shadow">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Neon Shadow</h3>
+                        <p class="menu-item-desc">Vibrant blue curaçao layered with botanical gin and glowing tonic.</p>
+                        <span class="menu-item-price">₹1600</span>
+                    </div>
+                </div>
+
+                <!-- Food -->
+                <div class="menu-item-card" data-category="food" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="F1.png" alt="Truffle Sliders">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Truffle Sliders</h3>
+                        <p class="menu-item-desc">Wagyu beef sliders with truffle aioli and caramelized onions.</p>
+                        <span class="menu-item-price">₹2200</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="food" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="F2.png" alt="Spicy Tuna Bites">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Spicy Tuna Bites</h3>
+                        <p class="menu-item-desc">Crispy rice topped with spicy tuna, jalapeño, and eel sauce.</p>
+                        <span class="menu-item-price">₹1800</span>
+                    </div>
+                </div>
+                <div class="menu-item-card" data-category="food" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="F3.png" alt="Golden Calamari">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="menu-item-name">Golden Calamari</h3>
+                        <p class="menu-item-desc">Lightly dusted premium calamari with citrus garlic dip.</p>
+                        <span class="menu-item-price">₹1600</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FEATURED SPIRIT -->
+    <section id="featured-spirit" class="content-section featured-spirit-section section-overlay">
+        <div class="container">
+            <h2 class="section-title menu-glowing-title scroll-reveal" style="margin-bottom: 60px;">FEATURED SPIRIT</h2>
+            
+            <div class="spirit-showcase scroll-reveal">
+                <!-- Left Ingredients -->
+                <div class="spirit-ingredients left-ingredients">
+                    <div class="spirit-callout scroll-reveal">
+                        <h4 class="ingredient-title">Inferno Chili Essence</h4>
+                        <p class="ingredient-desc">Hand-selected aged red chili delivers a slow rising heat that awakens the palate. Its smoky spice builds depth while balancing the drink’s natural sweetness.</p>
+                        <div class="connector-line line-left-top"></div>
+                        <div class="glow-dot dot-left-top"></div>
+                    </div>
+                    <div class="spirit-callout scroll-reveal">
+                        <h4 class="ingredient-title">Crimson Citrus Infusion</h4>
+                        <p class="ingredient-desc">Fresh pressed citrus oils release bright aromatic sparks, cutting through the richness and giving the spirit its electrifying character.</p>
+                        <div class="connector-line line-left-bottom"></div>
+                        <div class="glow-dot dot-left-bottom"></div>
+                    </div>
+                </div>
+
+                <!-- Center Image -->
+                <div class="spirit-center-img-wrapper scroll-reveal">
+                    <div class="smoke-effect"></div>
+                    <img src="fire.png" alt="Featured Spirit" class="spirit-center-img">
+                    <div class="spirit-reflection"></div>
+                </div>
+
+                <!-- Right Ingredients -->
+                <div class="spirit-ingredients right-ingredients">
+                    <div class="spirit-callout scroll-reveal">
+                        <div class="connector-line line-right-top"></div>
+                        <div class="glow-dot dot-right-top"></div>
+                        <h4 class="ingredient-title">Ember Aged Spirit</h4>
+                        <p class="ingredient-desc">A rare small-batch spirit matured to perfection. Deep caramel warmth and velvet smoothness form the heart of this fiery creation.</p>
+                    </div>
+                    <div class="spirit-callout scroll-reveal">
+                        <div class="connector-line line-right-bottom"></div>
+                        <div class="glow-dot dot-right-bottom"></div>
+                        <h4 class="ingredient-title">Smoked Flame Finish</h4>
+                        <p class="ingredient-desc">A dramatic flame-kissed finish adds theatre and aroma. The rising smoke carries hints of charred spice and toasted sweetness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. ATMOSPHERE GALLERY -->
+    <section id="atmosphere" class="content-section atmosphere-section section-overlay">
+        <div class="container">
+            <h2 class="section-title neon-pulse-title scroll-reveal">ATMOSPHERE</h2>
+            
+            <div class="atmosphere-grid scroll-reveal">
+                <div class="atmosphere-card">
+                    <img src="assets/images/a1.jpg" alt="Luxury Bar Interior">
+                    <div class="atmosphere-overlay">
+                        <h3>LUXURY BAR INTERIOR</h3>
+                    </div>
+                </div>
+                <div class="atmosphere-card">
+                    <img src="assets/images/a2.jpg" alt="Intimate Lounge">
+                    <div class="atmosphere-overlay">
+                        <h3>INTIMATE LOUNGE</h3>
+                    </div>
+                </div>
+                <div class="atmosphere-card">
+                    <img src="assets/images/a3.jpg" alt="Neon Entrance">
+                    <div class="atmosphere-overlay">
+                        <h3>NEON ENTRANCE</h3>
+                    </div>
+                </div>
+                <div class="atmosphere-card">
+                    <img src="assets/images/a4.jpg" alt="Spirit Collection">
+                    <div class="atmosphere-overlay">
+                        <h3>SPIRIT COLLECTION</h3>
+                    </div>
+                </div>
+                <div class="atmosphere-card">
+                    <img src="assets/images/a5.jpg" alt="Midnight Bar Scene">
+                    <div class="atmosphere-overlay">
+                        <h3>MIDNIGHT BAR SCENE</h3>
+                    </div>
+                </div>
+                <div class="atmosphere-card">
+                    <img src="assets/images/a6.jpg" alt="Signature Cocktail">
+                    <div class="atmosphere-overlay">
+                        <h3>SIGNATURE COCKTAIL</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. VENUE -->
+    <section id="venue" class="content-section venue-showcase-section section-overlay">
+        <div class="container">
+            <h2 class="section-title neon-pulse-title scroll-reveal" style="margin-bottom: 20px;">THE VENUE</h2>
+            <div class="contact-glow-divider scroll-reveal"></div>
+            
+            <div class="venue-content-wrapper">
+                <!-- Left Details -->
+                <div class="venue-brand-details slide-in-left scroll-reveal">
+                    <div class="venue-brand-stack">
+                        <h3 class="brand-name-main">ELLIPSE</h3>
+                        <p class="brand-tagline" style="margin-bottom: 2rem;">LUXURY NIGHTLIFE & ENTERTAINMENT</p>
+                        <h4 class="brand-name-sub" style="margin-bottom: 0;">MN CORPORATION</h4>
+                    </div>
+                    
+                    <div class="venue-info-block">
+                        <h4 class="venue-label">LOCATION</h4>
+                        <p class="venue-value">M Incorporated Club<br>City Center District<br>Gwalior, Madhya Pradesh<br>India</p>
+                    </div>
+                    
+                    <div class="venue-info-block">
+                        <h4 class="venue-label">HOURS</h4>
+                        <p class="venue-value">Thursday &ndash; Sunday<br>10:00 PM &ndash; 4:00 AM</p>
+                    </div>
+                </div>
+
+                <!-- Right Video -->
+                <div class="venue-video-container slide-in-right scroll-reveal">
+                    <div class="venue-video-frame">
+                        <video id="venue-video" src="assets/videos/venue.mp4" playsinline preload="metadata" loop></video>
+                        <div class="video-overlay glass-overlay" id="venue-overlay">
+                            <button id="play-venue-video" class="play-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="video-ambient-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT US -->
+    <section id="contact" class="content-section contact-brand-section section-overlay">
+        <div class="container">
+            <h2 class="section-title neon-pulse-title scroll-reveal" style="margin-bottom: 20px;">CONTACT</h2>
+            <div class="contact-glow-divider scroll-reveal"></div>
+            
+            <div class="contact-brand-panel scroll-reveal" style="transition-delay: 0.2s;">
+                <h3 class="brand-name-main">ELLIPSE</h3>
+                <p class="brand-tagline">Luxury Nightlife & Entertainment</p>
+                <h4 class="brand-name-sub">MN CORPORATION</h4>
+                
+                <div class="contact-details-grid stagger-reveal">
+                    <!-- Row 1: Phone & Email -->
+                    <div class="contact-row">
+                        <div class="contact-item scroll-reveal" style="transition-delay: 0.4s;">
+                            <h4 class="contact-label">Phone</h4>
+                            <p class="contact-value">+91 98765 43210</p>
+                        </div>
+                        <div class="contact-item scroll-reveal" style="transition-delay: 0.5s;">
+                            <h4 class="contact-label">Email</h4>
+                            <p class="contact-value"><a href="mailto:mncorporation0805@gmail.com">mncorporation0805@gmail.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Row 2: Location -->
+                    <div class="contact-location scroll-reveal" style="transition-delay: 0.6s;">
+                        <div class="contact-item">
+                            <h4 class="contact-label">Location</h4>
+                            <p class="contact-value">City Center District<br>Gwalior, Madhya Pradesh<br>India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-social-links scroll-reveal" style="transition-delay: 0.7s;">
+                <a href="#hero" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#hero" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#hero" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            
+            <div class="footer-divider scroll-reveal" style="transition-delay: 0.8s;"></div>
+            
+            <footer class="brand-footer scroll-reveal" style="transition-delay: 0.9s;">
+                <p>MN Corporation &copy; 2026<br>All Rights Reserved</p>
+            </footer>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
